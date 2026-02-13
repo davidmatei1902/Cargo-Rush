@@ -4,20 +4,23 @@ This project implements a 3D top-down simulation game developed in C++ using Ope
 
 The application demonstrates core computer graphics concepts including 3D object composition from primitives, AABB-style collision logic, custom shader-based visual feedback, and linear interpolation for movement animation.
 
-![General Overview](media/overview.png)
+![General Overview](/media/overview.png)
 
 ---
 
 ## Key Features
 
 ### 1. Strategic Traffic Control
-Unlike traditional driving games, the player acts as the "switchman." The train moves automatically along the track system. The player's role is to guide the train through complex intersections (3-way or 4-way junctions) by selecting the correct direction. This requires quick reflexes and spatial awareness to navigate bridges, tunnels, and ground tracks efficiently.
+Unlike traditional driving games, the player acts as the **"switchman."** The train moves automatically along the track system. The player's role is to guide the train through complex intersections (3-way or 4-way junctions) by selecting **the correct direction**. This requires quick reflexes and spatial awareness to navigate bridges, tunnels, and ground tracks efficiently, since **each kind of track has its own maximum speed the train can pass by**.
 
 ![Gameplay Demo](media/gameplay.gif)
 
 ### 2. The Cargo & Delivery Loop
 The gameplay revolves around a centralized logistics hub and a procedurally generated order system:
 * **Orders:** The Central Station generates a randomized list of 5 geometric resources (Spheres, Cubes, Pyramids).
+
+![Order Randomisation](/media/order_randomisation.gif)
+
 * **Collection:** The player must navigate to specific satellite stations to pick up the required items.
 * **Delivery:** Once the cargo list is complete, the train must return to the hub to complete the delivery and reset the timer.
 

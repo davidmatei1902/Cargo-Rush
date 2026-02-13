@@ -87,6 +87,21 @@ Based on the number of completed orders, the game assigns a dynamic performance 
 * **2-3 Orders:** "Not bad! You have potential! :)"
 * **4+ Orders:** "Great job! You're a pro! :D"
 
+## How to Run
+
+This project relies on the **EGC (Elemente de Grafică pe Calculator)** framework provided by the Faculty of Computer Science. To run the game locally, you must integrate the source files into the framework structure:
+
+1.  **Prerequisites:** Ensure you have **Visual Studio 2022** (or a compatible version) installed.
+2.  **Get the Framework:** Download the base EGC framework.
+3.  **Setup Files:**
+    * Navigate to the framework's directory: `src/lab_m1/`.
+    * Create a new folder (e.g., `CargoRush`).
+    * Copy all `.cpp`, `.h`, and `shaders` from this repository into that new folder.
+4.  **Link the Project:**
+    * Open `lab_list.h` in the framework.
+    * Add the header inclusion: `#include "lab_m1/CargoRush/CargoDeliveryGameController.h"`.
+    * Add the world instance to the main loop list.
+5.  **Build:** Open the `.sln` file in Visual Studio 2022, build the solution, and run.
 
 
 ---

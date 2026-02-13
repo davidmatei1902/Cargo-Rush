@@ -5,15 +5,20 @@ This project implements a 3D top-down simulation game developed in C++ using Ope
 The application demonstrates core computer graphics concepts including 3D object composition from primitives, AABB-style collision logic, custom shader-based visual feedback, and linear interpolation for movement animation.
 
 ![General Overview](/media/overview.png)
+<p align = "center"> 
+<em> Game Overview </em>
+</p>
 
----
 
 ## Key Features
-
 ### 1. Strategic Traffic Control
 Unlike traditional driving games, the player acts as the **"switchman."** The train moves automatically along the track system. The player's role is to guide the train through complex intersections (3-way or 4-way junctions) by selecting **the correct direction**. This requires quick reflexes and spatial awareness to navigate bridges, tunnels, and ground tracks efficiently, since **each kind of track has its own maximum speed the train can pass by**.
 
 ![Gameplay Demo](media/gameplay.gif)
+
+<p align = "center"> 
+<em> Gameplay Loop </em>
+</p>
 
 ### 2. The Cargo & Delivery Loop
 The gameplay revolves around a centralized logistics hub and a procedurally generated order system:
@@ -24,15 +29,40 @@ The gameplay revolves around a centralized logistics hub and a procedurally gene
 * **Collection:** The player must navigate to specific satellite stations to pick up the required items.
 * **Delivery:** Once the cargo list is complete, the train must return to the hub to complete the delivery and reset the timer.
 
-### 3. Visual Urgency (Time Mechanic)
-Time management is critical. The game creates visual tension not just through a UI timer, but through the environment itself. A custom **Fragment Shader** modifies the appearance of the Central Station based on the remaining time. As the timer approaches zero, the station interpolates from its original blue color to an intense red, signaling an impending Game Over.
+<p align="center">
+  <img src="media/order_finish_circle.png" alt="General Overview">
+</p>
 
-![Shader Effect](media/shader_urgency.png)
+### 3. Visual Urgency (Time Mechanic)
+Time management is critical. The game creates visual tension not just through a UI timer, but through the environment itself. A custom **Fragment Shader** modifies the appearance of the **Central Station** based on the remaining time. As the timer approaches zero, the station interpolates from its original blue color to an intense red, signaling an impending Game Over.
+
+![Shader Effect](/media/gameplay_shader_changing.gif)
+
+<p align = "center"> 
+<em> Shader changing color as time passes. (Time Speed increased 5x for demonstration) </em>
+</p>
 
 ### 4. Constructed 3D Environment
 The map is constructed entirely from code using geometric primitives. No external models were imported; every object—from the locomotive engine to the mountain range and river system—is built by transforming and assembling basic shapes (cubes, cylinders, spheres). The environment features:
 * **Terrain:** Multiple elevation levels including water bodies (rivers, lakes) and mountains.
-* **Infrastructure:** Distinct visual styles for ground rails, suspended bridges, and tunnels.
+
+<p align="center">
+  <img src="media/overview_lake.png" width="45%" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="media/overview_central_mountain.png" width="45%" />
+  <br>
+  <em>Lake + Central Mountain</em>
+</p>
+
+<p align="center">
+  <img src="media/overview_west_river.png" width="20%" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="media/overview_east_river.png" width="17%" />
+  <br>
+  <em>West + East River</em>
+</p>
+
+* **Infrastructure:** Distinct visual styles for ground rails - which are **white**, suspended bridges - which are **grey**, and tunnels - which are **brown**.
 
 ---
 
@@ -44,12 +74,20 @@ When the timer runs out, the game transitions to a detailed "Game Over" screen r
 * **Shapes Collected:** Total individual items picked up.
 * **Rails Traversed:** Distance traveled (efficiency metric).
 
+![Game Over Screen](media/gameover_screen.png)
+
+<p align = "center"> 
+<em> Game Over Screen Overview </em>
+</p>
+
+
+
 Based on the number of completed orders, the game assigns a dynamic performance rating:
 * **0-1 Orders:** "Boo!! You could've done better! :/"
 * **2-3 Orders:** "Not bad! You have potential! :)"
 * **4+ Orders:** "Great job! You're a pro! :D"
 
-![Game Over Screen](media/game_over.png)
+
 
 ---
 

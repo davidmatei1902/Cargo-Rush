@@ -79,7 +79,7 @@ namespace m1
         glm::vec3 cubeStationColor, sphereStationColor, pyramidStationColor, cubeCentralStationColor;
 
 		// time system
-        float timerSpeedFactor = 5.0f;
+        float timerSpeedFactor = 1.0f;
 
 		// game background color
         float skyboxRed = 0.53f;
